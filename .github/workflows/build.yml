@@ -25,17 +25,37 @@ jobs:
           flutter create --platforms=android --project-name jadval /tmp/app
           cp -r jadval/lib jadval/assets jadval/pubspec.yaml /tmp/app/
 
-      - name: Add Bazaar permission and queries
+      - name: Test build without Poolakey (fake purchases)
         working-directory: /tmp/app
         run: |
-          sed -i 's|<application|<uses-permission android:name="com.farsitel.bazaar.permission.PAY_THROUGH_BAZAAR"/>\n    <queries><package android:name="com.farsitel.bazaar"/></queries>\n    <application|' android/app/src/main/AndroidManifest.xml
-          grep -n "bazaar" android/app/src/main/AndroidManifest.xml
+          sed -i '/flutter_poolakey/d' pubspec.yaml
+          cat > lib/billing.dart <<'DART'
+          class CoinPack {
+            final String productId;
+            final int coins;
+            final int toman;
+            const CoinPack(this.productId, this.coins, this.toman);
+          }
 
-      - name: Build test APK (fake purchases)
+          const List<CoinPack> kPacks = [
+            CoinPack('coins_50', 50, 2500),
+            CoinPack('coins_150', 150, 6000),
+            CoinPack('coins_400', 400, 12000),
+          ];
+
+          class Billing {
+            static Future<bool> buy(CoinPack pack) async {
+              await Future.delayed(const Duration(milliseconds: 400));
+              return true;
+            }
+          }
+          DART
+
+      - name: Build APK
         working-directory: /tmp/app
         run: |
           flutter pub get
-          flutter build apk --release --dart-define=FAKE_PURCHASE=true
+          flutter build apk --release
 
       - uses: actions/upload-artifact@v4
         with:
