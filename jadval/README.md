@@ -24,3 +24,6 @@ flutter create --platforms=android --project-name jadval jadval_app
 3. کلید RSA پنل را در `lib/billing.dart` بگذار.
 4. در `build.yml` گزینه‌ی `--dart-define=FAKE_PURCHASE=true` را حذف کن تا خرید واقعی از بازار انجام شود.
 5. سرنخ‌ها را یک فارسی‌زبان بخواند. برای تغییر مرحله‌ها `tools/words.txt` را ویرایش کن و `python3 tools/gen.py assets/levels.json` را اجرا کن.
+
+## ظاهر جدید (فانتزی ایرانی)
+فایل‌های `lib/theme.dart` (پالت)، `lib/widgets.dart` (پس‌زمینه‌ی قصر، قاب طلایی، دکمه‌ها، صندوقچه) و `lib/screens.dart` (صفحه‌ها) ظاهر بازی را می‌سازند. همه‌چیز با کد کشیده شده و asset تصویری ندارد، پس حجم APK تقریباً تغییری نمی‌کند.

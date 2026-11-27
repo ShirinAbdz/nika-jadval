@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'app_state.dart';
 import 'screens.dart';
+import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await appState.load();
   runApp(const JadvalApp());
 }
@@ -16,11 +19,7 @@ class JadvalApp extends StatelessWidget {
     return MaterialApp(
       title: 'جدول کلمات',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: const Color(0xFF00695C),
-        useMaterial3: true,
-        // fontFamily: 'Vazir',
-      ),
+      theme: buildTheme(),
       builder: (context, child) =>
           Directionality(textDirection: TextDirection.rtl, child: child!),
       home: const HomeScreen(),
